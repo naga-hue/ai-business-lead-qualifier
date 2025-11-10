@@ -1,0 +1,5 @@
+{
+  "name": "AI Business Lead Qualifier",
+  "description": "An intelligent web application that automates business lead generation by analyzing websites using AI. Users provide search criteria, and the app simulates finding, scraping, and classifying companies to identify qualified leads, complete with simulated data enrichment from CRM and Apollo.io.",
+  "requestFramePermissions": []
+}
