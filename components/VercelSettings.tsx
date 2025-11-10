@@ -32,6 +32,44 @@ export const VercelSettings: React.FC<VercelSettingsProps> = ({ onBack }) => {
             </button>
         </div>
       
+      {/* Environment Variables - MOST IMPORTANT SECTION */}
+      <div className="bg-slate-800 rounded-lg border border-indigo-500/50 divide-y divide-slate-700 shadow-lg shadow-indigo-500/10">
+        <div className="p-6">
+          <h3 className="text-lg font-semibold text-white">Environment Variables</h3>
+          <p className="mt-1 text-sm text-slate-400">
+            Set the secret keys your backend functions need to connect to external services. The two variables below are <strong className="text-amber-400">required</strong> for the app to function correctly.
+          </p>
+          <div className="mt-4 space-y-4">
+            {/* API_KEY */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+              <div className="md:col-span-1">
+                <label className="text-sm font-medium text-slate-300">Name</label>
+                <input type="text" readOnly value="API_KEY" className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-md py-2 px-3 text-white font-mono sm:text-sm" />
+              </div>
+              <div className="md:col-span-2">
+                <label className="text-sm font-medium text-slate-300">Value (Your Google Gemini Key)</label>
+                <input type="text" readOnly value="AIzaSy... (paste your key here)" className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-md py-2 px-3 text-white font-mono sm:text-sm placeholder:text-slate-500" placeholder="Your Gemini API key" />
+              </div>
+            </div>
+            {/* SERPAPI_KEY */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+              <div className="md:col-span-1">
+                <label className="text-sm font-medium text-slate-300">Name</label>
+                <input type="text" readOnly value="SERPAPI_KEY" className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-md py-2 px-3 text-white font-mono sm:text-sm" />
+              </div>
+              <div className="md:col-span-2">
+                <label className="text-sm font-medium text-slate-300">Value (Your SerpApi Key)</label>
+                <input type="text" readOnly value="abc... (paste your key here)" className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-md py-2 px-3 text-white font-mono sm:text-sm placeholder:text-slate-500" placeholder="Your SerpApi private key" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="px-6 py-4 bg-slate-800/50 flex justify-between items-center rounded-b-lg">
+          <p className="text-sm text-slate-400">Learn more about <a href="https://vercel.com/docs/projects/environment-variables" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:underline">Environment Variables</a></p>
+          <button className="px-4 py-2 text-sm font-medium bg-white text-black rounded-md hover:bg-slate-200">Save</button>
+        </div>
+      </div>
+
       {/* Project Name */}
       <div className="bg-slate-800 rounded-lg border border-slate-700 divide-y divide-slate-700">
         <div className="p-6">
@@ -39,71 +77,12 @@ export const VercelSettings: React.FC<VercelSettingsProps> = ({ onBack }) => {
           <p className="mt-1 text-sm text-slate-400">Used to identify your Project on the Dashboard, Vercel CLI, and in the URL of your Deployments.</p>
           <div className="mt-4 flex items-center bg-slate-900 border border-slate-600 rounded-md">
             <span className="px-3 text-slate-400 text-sm">vercel.com/.../</span>
-            <input type="text" readOnly value="search-proxy" className="flex-1 bg-transparent py-2 px-3 text-white placeholder-slate-400 focus:outline-none sm:text-sm" />
+            <input type="text" readOnly value="ai-lead-qualifier" className="flex-1 bg-transparent py-2 px-3 text-white placeholder-slate-400 focus:outline-none sm:text-sm" />
           </div>
         </div>
         <div className="px-6 py-4 bg-slate-800/50 flex justify-between items-center rounded-b-lg">
           <p className="text-sm text-slate-400">Learn more about <a href="#" className="text-indigo-400 hover:underline">Project Name</a></p>
           <button disabled className="px-4 py-2 text-sm font-medium bg-slate-700 text-slate-500 rounded-md cursor-not-allowed">Save</button>
-        </div>
-      </div>
-
-      {/* Project ID */}
-      <div className="bg-slate-800 rounded-lg border border-slate-700 divide-y divide-slate-700">
-        <div className="p-6">
-          <h3 className="text-lg font-semibold text-white">Project ID</h3>
-          <p className="mt-1 text-sm text-slate-400">Used when interacting with the Vercel API.</p>
-          <div className="mt-4 flex items-center justify-between bg-slate-900 border border-slate-600 rounded-md py-2 px-3 group">
-            <span className="font-mono text-sm text-slate-300">prj_0v4I8xA4zHzpBZScAKQwwW7Z1Au5</span>
-            <button className="opacity-50 group-hover:opacity-100 transition-opacity"><CopyIcon /></button>
-          </div>
-        </div>
-        <div className="px-6 py-4 bg-slate-800/50 flex justify-between items-center rounded-b-lg">
-          <p className="text-sm text-slate-400">Learn more about <a href="#" className="text-indigo-400 hover:underline">Project ID</a></p>
-        </div>
-      </div>
-
-      {/* Vercel Toolbar */}
-      <div className="bg-slate-800 rounded-lg border border-slate-700 divide-y divide-slate-700">
-        <div className="p-6">
-          <h3 className="text-lg font-semibold text-white">Vercel Toolbar</h3>
-          <p className="mt-1 text-sm text-slate-400">Enable the Vercel Toolbar on your Deployments.</p>
-          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                  <label className="text-xs text-slate-400">Pre-Production Deployments</label>
-                  <div className="mt-1 flex items-center justify-between bg-slate-700/50 border-slate-600 rounded-md shadow-sm py-2 px-3 text-white sm:text-sm">
-                      <span>Default (controlled at the team level)</span>
-                      <ChevronDownIcon />
-                  </div>
-              </div>
-              <div>
-                  <label className="text-xs text-slate-400">Production Deployments</label>
-                  <div className="mt-1 flex items-center justify-between bg-slate-700/50 border-slate-600 rounded-md shadow-sm py-2 px-3 text-white sm:text-sm">
-                      <span>Default (controlled at the team level)</span>
-                      <ChevronDownIcon />
-                  </div>
-              </div>
-          </div>
-          <div className="mt-4 flex items-start gap-2 bg-slate-900/50 p-3 rounded-lg border border-slate-700">
-            <InfoIcon />
-            <p className="text-sm text-slate-400">To use the toolbar in production your team members need the <a href="#" className="text-indigo-400 hover:underline">Chrome extension</a> or to enable the toolbar for that domain in the toolbar menu. Learn more about using the <a href="#" className="text-indigo-400 hover:underline">toolbar in production</a>.</p>
-          </div>
-        </div>
-        <div className="px-6 py-4 bg-slate-800/50 flex justify-between items-center rounded-b-lg">
-          <p className="text-sm text-slate-400">Learn more about <a href="#" className="text-indigo-400 hover:underline">Vercel Toolbar</a></p>
-          <button className="px-4 py-2 text-sm font-medium bg-white text-black rounded-md hover:bg-slate-200">Save</button>
-        </div>
-      </div>
-
-       {/* Transfer Project */}
-      <div className="bg-slate-800 rounded-lg border border-slate-700 divide-y divide-slate-700">
-        <div className="p-6">
-          <h3 className="text-lg font-semibold text-white">Transfer</h3>
-          <p className="mt-1 text-sm text-slate-400">Transfer your project to another team without downtime or workflow interruptions.</p>
-        </div>
-        <div className="px-6 py-4 bg-slate-800/50 flex justify-between items-center rounded-b-lg">
-          <p className="text-sm text-slate-400">Learn more about <a href="#" className="text-indigo-400 hover:underline">Transferring Projects</a></p>
-          <button className="px-4 py-2 text-sm font-medium bg-white text-black rounded-md hover:bg-slate-200">Transfer</button>
         </div>
       </div>
 
@@ -114,7 +93,7 @@ export const VercelSettings: React.FC<VercelSettingsProps> = ({ onBack }) => {
           <p className="mt-1 text-sm text-slate-400">Permanently delete this project and all deployments, domains, environment variables, serverless functions, and settings.</p>
           <div className="mt-4 bg-slate-900/50 p-4 rounded-lg border border-slate-700 flex items-center justify-between">
             <div>
-              <p className="font-semibold text-white">search-proxy</p>
+              <p className="font-semibold text-white">ai-lead-qualifier</p>
               <p className="text-sm text-slate-500">Last updated 2h ago</p>
             </div>
             <button className="px-4 py-2 text-sm font-medium bg-red-600 text-white rounded-md hover:bg-red-700">Delete</button>
